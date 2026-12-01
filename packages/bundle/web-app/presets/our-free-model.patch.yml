@@ -1,0 +1,34 @@
+# Our Free Model — third-party model-provider plugin, integrated into the web
+# bundle so a checkout of this fork serves its models out of the box.
+#
+# The plugin is NOT vendored into this repository. It is consumed as the
+# officially published npm package `@ebony-vinyl/dsh-our-free-model`
+# (declared in this bundle's `dependencies` in package.json), which is the
+# upstream author's scoped release of Ebony-Vinyl/dsh-our-free-model. Do not
+# substitute the unscoped npm name `dsh-our-free-model`: upstream documents
+# that package as a third-party repack that differs from the source tree.
+#
+# The single insert below is the plugin's whole host mount — the same row its
+# own bundle patch (`cordis.patch.yml` in the plugin package) installs into a
+# user profile. The browser half rides on this row through the package's own
+# `dsh.client` declaration (platform: web, immediately: true), so the
+# plugin's settings pages and model roster appear on the web surface with no
+# further wiring. `config: {}` restates the plugin's own default: every
+# setting lives in the plugin's page, not in this layer.
+#
+# Known compatibility note: the plugin's peer ranges for
+# `@deepseek-ai/dsh-llm` / `dsh-commands` / `dsh-credentials` top out at the
+# 0.2.2 release candidates, while this bundle currently builds against
+# 0.2.3-alpha.x. Expect a pnpm peer warning on install; runtime behaviour on
+# 0.2.3-alpha must be verified against a real checkout (see the commit that
+# introduced this file). To remove the plugin from the web surface, delete
+# this file and its two registrations in package.json (`dsh.bundle.patch`
+# and `files`), plus the dependency line.
+#
+# After checking out this change, run `pnpm install` once so pnpm-lock.yaml
+# gains the dependency's resolution before using `--frozen-lockfile`.
+
+- insert:
+    - id: our-free-model
+      name: '@ebony-vinyl/dsh-our-free-model'
+      config: {}
